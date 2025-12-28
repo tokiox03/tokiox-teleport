@@ -1,0 +1,335 @@
+-- Exoliner Enhanced Instant Teleport with Reliable Simulation
+-- For STANDARD tier users
+-- Teleports to: X: -331.99, Y: -4.92, Z: 20.78
+
+-- Create the GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "EnhancedTeleportGUI"
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Main Frame
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 350, 0, 220)
+MainFrame.Position = UDim2.new(0.5, -175, 0.5, -110)
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = ScreenGui
+
+-- Title
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Position = UDim2.new(0, 0, 0, 0)
+Title.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+Title.Text = "Enhanced Teleport v2.0"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 18
+Title.Parent = MainFrame
+
+-- Coordinates Display
+local CoordsLabel = Instance.new("TextLabel")
+CoordsLabel.Name = "CoordsLabel"
+CoordsLabel.Size = UDim2.new(1, -20, 0, 50)
+CoordsLabel.Position = UDim2.new(0, 10, 0, 50)
+CoordsLabel.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+CoordsLabel.Text = "Target: X: -331.99\nY: -4.92\nZ: 20.78\n\nReliable simulation system"
+CoordsLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+CoordsLabel.Font = Enum.Font.Gotham
+CoordsLabel.TextSize = 14
+CoordsLabel.TextWrapped = true
+CoordsLabel.Parent = MainFrame
+
+-- Hotkey Configuration Section
+local HotkeySection = Instance.new("Frame")
+HotkeySection.Name = "HotkeySection"
+HotkeySection.Size = UDim2.new(1, -20, 0, 40)
+HotkeySection.Position = UDim2.new(0, 10, 0, 110)
+HotkeySection.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+HotkeySection.BorderSizePixel = 0
+HotkeySection.Parent = MainFrame
+
+local HotkeyLabel = Instance.new("TextLabel")
+HotkeyLabel.Name = "HotkeyLabel"
+HotkeyLabel.Size = UDim2.new(0, 100, 1, 0)
+HotkeyLabel.Position = UDim2.new(0, 5, 0, 0)
+HotkeyLabel.BackgroundTransparency = 1
+HotkeyLabel.Text = "Hotkey:"
+HotkeyLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+HotkeyLabel.Font = Enum.Font.Gotham
+HotkeyLabel.TextSize = 14
+HotkeyLabel.TextXAlignment = Enum.TextXAlignment.Left
+HotkeyLabel.Parent = HotkeySection
+
+local HotkeyDisplay = Instance.new("TextButton")
+HotkeyDisplay.Name = "HotkeyDisplay"
+HotkeyDisplay.Size = UDim2.new(0, 50, 0, 30)
+HotkeyDisplay.Position = UDim2.new(0, 110, 0.5, -15)
+HotkeyDisplay.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+HotkeyDisplay.Text = "T"
+HotkeyDisplay.TextColor3 = Color3.fromRGB(255, 255, 255)
+HotkeyDisplay.Font = Enum.Font.GothamBold
+HotkeyDisplay.TextSize = 16
+HotkeyDisplay.Parent = HotkeySection
+
+local ChangeHotkeyButton = Instance.new("TextButton")
+ChangeHotkeyButton.Name = "ChangeHotkeyButton"
+ChangeHotkeyButton.Size = UDim2.new(0, 120, 0, 30)
+ChangeHotkeyButton.Position = UDim2.new(0, 170, 0.5, -15)
+ChangeHotkeyButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+ChangeHotkeyButton.Text = "Change Hotkey"
+ChangeHotkeyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ChangeHotkeyButton.Font = Enum.Font.Gotham
+ChangeHotkeyButton.TextSize = 12
+ChangeHotkeyButton.Parent = HotkeySection
+
+-- Teleport Button
+local TeleportButton = Instance.new("TextButton")
+TeleportButton.Name = "TeleportButton"
+TeleportButton.Size = UDim2.new(1, -20, 0, 40)
+TeleportButton.Position = UDim2.new(0, 10, 0, 160)
+TeleportButton.BackgroundColor3 = Color3.fromRGB(0, 120, 215)
+TeleportButton.Text = "ENHANCED INSTANT TELEPORT"
+TeleportButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+TeleportButton.Font = Enum.Font.GothamBold
+TeleportButton.TextSize = 14
+TeleportButton.Parent = MainFrame
+
+-- Status Label
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Name = "StatusLabel"
+StatusLabel.Size = UDim2.new(1, -20, 0, 30)
+StatusLabel.Position = UDim2.new(0, 10, 0, 205)
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Text = "Ready - Hotkey: T"
+StatusLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+StatusLabel.Font = Enum.Font.Gotham
+StatusLabel.TextSize = 12
+StatusLabel.Parent = MainFrame
+
+-- Close Button
+local CloseButton = Instance.new("TextButton")
+CloseButton.Name = "CloseButton"
+CloseButton.Size = UDim2.new(0, 30, 0, 30)
+CloseButton.Position = UDim2.new(1, -35, 0, 5)
+CloseButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+CloseButton.Text = "X"
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.TextSize = 16
+CloseButton.Parent = MainFrame
+
+-- Variables
+local targetCoords = Vector3.new(-331.99, -4.92, 20.78)
+local currentHotkey = Enum.KeyCode.T
+local isChangingHotkey = false
+local teleportCooldown = false
+
+-- Function to ensure character exists
+local function ensureCharacter()
+    local player = game.Players.LocalPlayer
+    if not player.Character then
+        player.CharacterAdded:Wait()
+    end
+    return player.Character
+end
+
+-- Enhanced simulation function with better reliability
+local function enhancedSimulation()
+    local character = ensureCharacter()
+    local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+    
+    -- More reliable simulation steps
+    local simulationSteps = {
+        function()
+            -- Step 1: Pre-movement simulation
+            humanoidRootPart.Velocity = Vector3.new(0, 8, 0)
+            task.wait(0.015)
+            humanoidRootPart.Velocity = Vector3.new(0, 0, 0)
+        end,
+        
+        function()
+            -- Step 2: Physics simulation
+            humanoidRootPart.AssemblyLinearVelocity = Vector3.new(5, 2, 5)
+            task.wait(0.01)
+            humanoidRootPart.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+        end,
+        
+        function()
+            -- Step 3: Rotation simulation
+            humanoidRootPart.RotVelocity = Vector3.new(0, 3, 0)
+            task.wait(0.01)
+            humanoidRootPart.RotVelocity = Vector3.new(0, 0, 0)
+        end,
+        
+        function()
+            -- Step 4: Network packet simulation
+            humanoidRootPart.CFrame = humanoidRootPart.CFrame * CFrame.new(0, 0.1, 0)
+            task.wait(0.005)
+            humanoidRootPart.CFrame = humanoidRootPart.CFrame * CFrame.new(0, -0.1, 0)
+        end
+    }
+    
+    -- Execute all simulation steps
+    for _, step in ipairs(simulationSteps) do
+        pcall(step)
+    end
+end
+
+-- Main teleport function with enhanced reliability
+local function enhancedTeleport()
+    if teleportCooldown then return end
+    teleportCooldown = true
+    
+    local success, errorMsg = pcall(function()
+        local character = ensureCharacter()
+        local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+        
+        -- Update UI
+        TeleportButton.Text = "SIMULATING..."
+        TeleportButton.BackgroundColor3 = Color3.fromRGB(255, 165, 0)
+        StatusLabel.Text = "Running enhanced simulation..."
+        StatusLabel.TextColor3 = Color3.fromRGB(255, 255, 100)
+        
+        -- Run enhanced simulation
+        enhancedSimulation()
+        
+        -- INSTANT TELEPORT (main functionality)
+        humanoidRootPart.CFrame = CFrame.new(targetCoords)
+        
+        -- Post-teleport stabilization
+        task.wait(0.02)
+        humanoidRootPart.Velocity = Vector3.new(0, 0, 0)
+        humanoidRootPart.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+        humanoidRootPart.RotVelocity = Vector3.new(0, 0, 0)
+        
+        -- Update UI
+        TeleportButton.Text = "TELEPORTED!"
+        TeleportButton.BackgroundColor3 = Color3.fromRGB(0, 180, 0)
+        StatusLabel.Text = "Successfully teleported with simulation"
+        StatusLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+    end)
+    
+    if not success then
+        TeleportButton.Text = "ERROR!"
+        TeleportButton.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+        StatusLabel.Text = "Error: " .. tostring(errorMsg)
+        StatusLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
+    end
+    
+    -- Reset UI after delay
+    task.wait(1.5)
+    TeleportButton.Text = "ENHANCED INSTANT TELEPORT"
+    TeleportButton.BackgroundColor3 = Color3.fromRGB(0, 120, 215)
+    StatusLabel.Text = "Ready - Hotkey: " .. currentHotkey.Name
+    StatusLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    
+    teleportCooldown = false
+end
+
+-- Hotkey change system
+ChangeHotkeyButton.MouseButton1Click:Connect(function()
+    isChangingHotkey = true
+    ChangeHotkeyButton.Text = "Press any key..."
+    ChangeHotkeyButton.BackgroundColor3 = Color3.fromRGB(255, 165, 0)
+    StatusLabel.Text = "Press any key to set as hotkey"
+    StatusLabel.TextColor3 = Color3.fromRGB(255, 255, 100)
+end)
+
+-- Hotkey input detection
+local UserInputService = game:GetService("UserInputService")
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    
+    if isChangingHotkey then
+        if input.KeyCode ~= Enum.KeyCode.Unknown then
+            currentHotkey = input.KeyCode
+            HotkeyDisplay.Text = currentHotkey.Name
+            ChangeHotkeyButton.Text = "Change Hotkey"
+            ChangeHotkeyButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+            StatusLabel.Text = "Hotkey set to: " .. currentHotkey.Name
+            StatusLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+            isChangingHotkey = false
+        end
+    else
+        if input.KeyCode == currentHotkey then
+            enhancedTeleport()
+        end
+    end
+end)
+
+-- Button click teleport
+TeleportButton.MouseButton1Click:Connect(function()
+    enhancedTeleport()
+end)
+
+-- Hotkey display click to change
+HotkeyDisplay.MouseButton1Click:Connect(function()
+    isChangingHotkey = true
+    ChangeHotkeyButton.Text = "Press any key..."
+    ChangeHotkeyButton.BackgroundColor3 = Color3.fromRGB(255, 165, 0)
+    StatusLabel.Text = "Press any key to set as hotkey"
+    StatusLabel.TextColor3 = Color3.fromRGB(255, 255, 100)
+end)
+
+-- Close GUI
+CloseButton.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Make draggable
+local dragging
+local dragInput
+local dragStart
+local startPos
+
+local function update(input)
+    local delta = input.Position - dragStart
+    MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, 
+        startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+end
+
+MainFrame.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = MainFrame.Position
+        
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+MainFrame.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement then
+        dragInput = input
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if input == dragInput and dragging then
+        update(input)
+    end
+end)
+
+-- Add escape key to cancel hotkey change
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if input.KeyCode == Enum.KeyCode.Escape and isChangingHotkey then
+        isChangingHotkey = false
+        ChangeHotkeyButton.Text = "Change Hotkey"
+        ChangeHotkeyButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+        StatusLabel.Text = "Hotkey change cancelled"
+        StatusLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
+        task.wait(1)
+        StatusLabel.Text = "Ready - Hotkey: " .. currentHotkey.Name
+        StatusLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    end
+end)
+
+-- Initialize status
+StatusLabel.Text = "Ready - Hotkey: " .. currentHotkey.Name
